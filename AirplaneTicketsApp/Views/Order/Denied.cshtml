@@ -1,0 +1,37 @@
+﻿@{
+    ViewData["Title"] = "Order Denied";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+
+            <div class="card shadow-lg border-0 rounded-4 text-center p-4">
+                <div class="card-body">
+
+                    <!-- Warning Icon -->
+                    <div class="mb-3">
+                        <span class="display-1 text-danger">⚠️</span>
+                    </div>
+
+                    <!-- Title -->
+                    <h2 class="fw-bold mb-3">Insufficient Availability</h2>
+
+                    <!-- Message -->
+                    <p class="text-muted mb-4">
+                        Unfortunately, there are not enough seats available for this flight.
+                        Please choose a different flight or reduce the number of tickets.
+                    </p>
+
+                    <!-- Back Button -->
+                    <a asp-controller="Product" asp-action="Index"
+                       class="btn btn-outline-primary btn-lg">
+                        Back to Flights
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

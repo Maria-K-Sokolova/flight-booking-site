@@ -1,0 +1,64 @@
+﻿@using AirplaneTicketsApp.Models.Statistic
+@model StatisticVM
+
+@{
+    ViewData["Title"] = "Statistics";
+}
+
+<div class="container py-4">
+
+    <h2 class="text-center mb-4">📊 Dashboard</h2>
+
+    <div class="row g-4">
+
+        <!-- Clients -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card text-center shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h6 class="text-muted">Clients</h6>
+                    <h2 class="fw-bold text-primary">
+                        @Model.CountClients
+                    </h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Products -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card text-center shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h6 class="text-muted">Products</h6>
+                    <h2 class="fw-bold text-success">
+                        @Model.CountProducts
+                    </h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Orders -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card text-center shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h6 class="text-muted">Orders</h6>
+                    <h2 class="fw-bold text-warning">
+                        @Model.CountOrders
+                    </h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Revenue -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card text-center shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h6 class="text-muted">Revenue</h6>
+                    <h2 class="fw-bold text-danger">
+                        @Model.SumOrders.ToString("N2") €
+                    </h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>

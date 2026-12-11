@@ -1,0 +1,46 @@
+﻿@model AirplaneTicketsApp.Models.Client.ClientDeleteVM
+@{
+    ViewData["Title"] = "Delete Client";
+}
+
+<div class="container py-5" style="max-width: 700px;">
+    <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-body">
+
+            <h2 class="card-title mb-3 text-danger">Delete Client</h2>
+            <p class="text-muted mb-4">Are you sure you want to permanently delete this client?</p>
+
+            <!-- Client Details -->
+            <dl class="row mb-4">
+                <dt class="col-sm-4 fw-semibold">Username</dt>
+                <dd class="col-sm-8">@Model.UserName</dd>
+
+                <dt class="col-sm-4 fw-semibold">First Name</dt>
+                <dd class="col-sm-8">@Model.FirstName</dd>
+
+                <dt class="col-sm-4 fw-semibold">Last Name</dt>
+                <dd class="col-sm-8">@Model.LastName</dd>
+
+                <dt class="col-sm-4 fw-semibold">Address</dt>
+                <dd class="col-sm-8">@Model.Address</dd>
+
+                <dt class="col-sm-4 fw-semibold">Email</dt>
+                <dd class="col-sm-8">@Model.Email</dd>
+            </dl>
+
+            <!-- Actions -->
+            <form asp-action="Delete" class="d-flex gap-2">
+                <input type="hidden" asp-for="Id" />
+                <button type="submit" class="btn btn-danger flex-grow-1">Delete Client</button>
+                <a asp-action="Index" class="btn btn-outline-secondary flex-grow-1">Back to List</a>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

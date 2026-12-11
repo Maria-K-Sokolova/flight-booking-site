@@ -1,0 +1,94 @@
+﻿@model IEnumerable<AirplaneTicketsApp.Models.Order.OrderIndexVM>
+
+@{
+    ViewData["Title"] = "All Orders";
+}
+
+<div class="container py-4">
+    <h1 class="mb-4 text-center">📊 All Orders</h1>
+
+    @if (!Model.Any())
+    {
+        <div class="text-center py-5">
+            <h4>No orders found 😢</h4>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var item in Model)
+            {
+                <div class="col-12">
+                    <div class="card shadow-sm border-0">
+
+                        <div class="row g-0">
+
+                            <!-- Image -->
+                            <div class="col-md-3">
+                                <img src="@item.Picture"
+                                     class="img-fluid rounded-start h-100"
+                                     style="object-fit: cover;">
+                            </div>
+
+                            <!-- Details -->
+                            <div class="col-md-9">
+                                <div class="card-body d-flex flex-column h-100">
+
+                                    <!-- Top Row -->
+                                    <div class="d-flex justify-content-between">
+                                        <h5 class="mb-1">@item.Product</h5>
+
+                                        <span class="badge bg-dark">
+                                            @item.User
+                                        </span>
+                                    </div>
+
+                                    <!-- Date -->
+                                    <p class="text-muted small mb-2">
+                                        Ordered on: @item.OrderDate
+                                    </p>
+
+                                    <!-- Info Grid -->
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <p class="mb-1">
+                                                <strong>Price:</strong> @item.Price.ToString("N2") €
+                                            </p>
+                                        </div>
+
+                                        <div class="col-md-4">
+                                            <p class="mb-1">
+                                                <strong>Quantity:</strong> @item.Quantity
+                                            </p>
+                                        </div>
+
+                                        <div class="col-md-4">
+                                            @if (item.Discount > 0)
+                                            {
+                                                <p class="mb-1 text-danger">
+                                                    Discount: -@item.Discount%
+                                                </p>
+                                            }
+                                        </div>
+                                    </div>
+
+                                    <hr />
+
+                                    <!-- Total aligned right -->
+                                    <div class="d-flex justify-content-end align-items-center mt-auto">
+                                        <h5 class="text-primary mb-0">
+                                            Total: @item.TotalPrice.ToString("N2") €
+                                        </h5>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

@@ -1,0 +1,67 @@
+﻿@model IEnumerable<AirplaneTicketsApp.Models.Client.ClientIndexVM>
+
+@{
+    ViewData["Title"] = "Clients";
+}
+
+<div class="container py-4">
+    <h1 class="mb-4 text-center">👥 Clients</h1>
+
+    @if (!Model.Any())
+    {
+        <div class="text-center py-5">
+            <h4>No clients found 😢</h4>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var item in Model)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <div class="card shadow-sm border-0 h-100">
+
+                        <div class="card-body d-flex flex-column">
+
+                            <!-- Name -->
+                            <h5 class="card-title mb-1">
+                                @item.FirstName @item.LastName
+                            </h5>
+
+                            <!-- Username -->
+                            <p class="text-muted small mb-2">
+                                @@@item.UserName
+                            </p>
+
+                            <hr />
+
+                            <!-- Details -->
+                            <p class="mb-1">
+                                <strong>Email:</strong><br />
+                                <a href="mailto:@item.Email">
+                                    @item.Email
+                                </a>
+                            </p>
+
+                            <p class="mb-2">
+                                <strong>Address:</strong><br />
+                                @item.Address
+                            </p>
+
+                            <!-- Action -->
+                            <div class="mt-auto">
+                                <a asp-action="Delete"
+                                       asp-route-id="@item.Id"
+                                       class="btn btn-outline-danger btn-sm w-100">
+                                    🗑 Delete Client
+                                </a>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

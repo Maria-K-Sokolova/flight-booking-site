@@ -1,0 +1,157 @@
+﻿@model AirplaneTicketsApp.Models.Order.OrderCreateVM
+@{
+    ViewData["Title"] = "Book Flight";
+}
+
+<div class="container py-5">
+    <div class="row g-4">
+
+        <!-- LEFT: Flight Info -->
+        <div class="col-lg-7">
+            <div class="card shadow-lg border-0 rounded-4 h-100">
+                <div class="card-body p-4">
+
+                    <p class="text-muted mb-1">
+                        <strong>@Model.BrandName</strong> | @Model.CategoryName
+                    </p>
+
+                    <h3 class="fw-bold mb-3">
+                        @Model.ProductName
+                    </h3>
+
+                    <img src="@Model.Picture"
+                         class="img-fluid rounded-3 mb-3 shadow-sm"
+                         style="max-height: 260px; object-fit: cover;" />
+
+                    <p class="mb-2">
+                        ✈️ <strong>@Model.FromAirport</strong> → <strong>@Model.ToAirport</strong>
+                    </p>
+
+                    <p class="mb-2">
+                        🗓 Departure:
+                        <strong>@Model.DepartureTime.ToString("dd MMM yyyy HH:mm")</strong>
+                    </p>
+
+                    @if (Model.CategoryName == "Return" && Model.ReturnTime != null)
+                    {
+                        <p class="mb-2">
+                            🔁 Return:
+                            <strong>@Model.ReturnTime.Value.ToString("dd MMM yyyy HH:mm")</strong>
+                        </p>
+                    }
+
+                    <p class="mb-0">
+                        💺 Seats available:
+                        <strong>@Model.QuantityInStock</strong>
+                    </p>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT: Checkout -->
+        <div class="col-lg-5">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-body p-4">
+
+                    <h4 class="fw-bold mb-3">🧾 Booking Summary</h4>
+
+                    <form asp-action="Create">
+                        <input type="hidden" asp-for="ProductId" />
+                        <input type="hidden" asp-for="Picture" />
+                        <input type="hidden" asp-for="ProductName" />
+                        <input type="hidden" asp-for="Price" />
+                        <input type="hidden" asp-for="Discount" />
+                        <input type="hidden" asp-for="BrandName" />
+                        <input type="hidden" asp-for="CategoryName" />
+                        <input type="hidden" asp-for="FromAirport" />
+                        <input type="hidden" asp-for="ToAirport" />
+                        <input type="hidden" asp-for="DepartureTime" />
+                        <input type="hidden" asp-for="ReturnTime" />
+                        <input type="hidden" asp-for="QuantityInStock" />
+
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <!-- Price -->
+                        <div class="mb-3">
+                            @if (Model.Discount > 0)
+                            {
+                                <h5 class="text-danger fw-bold mb-0">
+                                    @(Math.Round(Model.Price * (1 - Model.Discount / 100.0m), 2).ToString("F2")) €
+                                    <small class="text-muted text-decoration-line-through ms-2">
+                                        @Model.Price €
+                                    </small>
+                                </h5>
+                                <span class="badge bg-success">Save @(Math.Round(Model.Price * (Model.Discount / 100.0m), 2).ToString("F2")) €</span>
+                            }
+                            else
+                            {
+                                <h5 class="fw-bold">€@Model.Price</h5>
+                            }
+                        </div>
+
+                        <!-- Quantity -->
+                        <div class="mb-3">
+                            <label asp-for="Quantity" class="form-label fw-semibold"></label>
+                            <input asp-for="Quantity"
+                                   class="form-control"
+                                   id="Quantity"
+                                   oninput="calcSum()" />
+                            <span asp-validation-for="Quantity" class="text-danger"></span>
+                        </div>
+
+                        <!-- Total -->
+                        <div class="mb-4">
+                            <label asp-for="TotalPrice" class="form-label fw-semibold"></label>
+                            <input asp-for="TotalPrice"
+                                   class="form-control fw-bold text-success"
+                                   readonly />
+                        </div>
+
+                        <hr />
+
+                        <!-- Actions -->
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-success flex-grow-1">
+                                ✈️ Confirm Booking
+                            </button>
+
+                            <a asp-action="Index" asp-controller="Product"
+                               class="btn btn-outline-secondary">
+                                Cancel
+                            </a>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    function calcSum() {
+        let q = document.getElementsByName('Quantity')[0].value;
+        let p = document.getElementsByName('Price')[0].value;
+        let d = document.getElementsByName('Discount')[0].value;
+
+        let finalPrice = Number(p) - Number(d);
+        let sum = Number(q) * finalPrice;
+
+        document.getElementsByName('TotalPrice')[0].value = sum.toFixed(2);
+    }
+
+    document.getElementById('Quantity').max = @Model.QuantityInStock;
+    document.getElementById('Quantity').min = 1;
+
+    // auto-calc on load
+    window.onload = calcSum;
+</script>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,27 @@
+﻿@{
+    ViewData["Title"] = "Cannot Delete";
+}
+
+<div class="container py-5" style="max-width: 600px;">
+    <div class="card shadow-lg border-0 rounded-4 text-center">
+        <div class="card-body">
+
+            <!-- Warning Icon -->
+            <div class="mb-4">
+                <span class="display-1 text-warning">&#9888;</span>
+            </div>
+
+            <!-- Heading -->
+            <h2 class="card-title mb-3 text-danger">Cannot Delete Client</h2>
+
+            <!-- Explanation -->
+            <p class="text-muted mb-4">
+                This client has existing orders and cannot be deleted.
+            </p>
+
+            <!-- Back button -->
+            <a asp-action="Index" class="btn btn-outline-primary btn-lg">Back to List</a>
+
+        </div>
+    </div>
+</div>

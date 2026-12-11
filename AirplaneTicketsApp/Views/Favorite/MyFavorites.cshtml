@@ -1,0 +1,96 @@
+﻿@model IEnumerable<AirplaneTicketsApp.Models.Favorite.FavoriteIndexVM>
+
+@{
+    ViewData["Title"] = "My Favorites";
+}
+
+<style>
+    /* HERO */
+    .hero {
+        background: linear-gradient(to top right, #0d6efd, #66b2ff);
+        background-size: cover;
+        background-position: center;
+        color: white;
+        padding: 60px 20px;
+        margin-bottom: 30px;
+        min-height: 5vh; 
+        flex-direction: column;
+    }
+
+    /* CARD EFFECT */
+    .card:hover {
+        transform: translateY(-5px) scale(1.01);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+</style>
+
+<!-- HERO -->
+<div class="hero text-center">
+    <h1 class="display-5 fw-bold"> ❤️ My Favorites</h1>
+</div>
+
+<div class="container py-4">
+    @if (!Model.Any())
+    {
+        <div class="text-center py-5">
+            <h4>No favorites yet 😢</h4>
+            <p>Looks like you haven’t saved anything.</p>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var item in Model)
+            {
+                <div class="col-md-4 col-lg-3" style="margin:0px">
+                    <div class="card h-100 shadow-sm border-0">
+
+                        <!-- Product Image -->
+                        <img src="@item.Picture" class="card-img-top" style="height:200px; object-fit:cover;" />
+
+                        <div class="card-body d-flex flex-column">
+                            <!-- Product Name -->
+                            <h5 class="card-title">@item.Product</h5>
+
+                            <!-- Price -->
+                            <p class="mb-1">
+                                <span class="fw-bold text-primary">
+                                    @item.Price.ToString("N2") €
+                                </span>
+
+                                @if (item.Discount > 0)
+                                {
+                                    <span class="badge bg-danger ms-2">
+                                        -@item.Discount%
+                                    </span>
+                                }
+                            </p>
+
+                            <!-- Quantity -->
+                            <p class="text-muted small">
+                                Quantity: @item.Quantity
+                            </p>
+
+                            <div class="mt-auto">
+                                <!-- Actions -->
+                                <div class="d-grid gap-2">
+                                    <a asp-action="Delete"
+                                           asp-route-id="@item.Id"
+                                           class="btn btn-outline-danger btn-sm">
+                                        🗑 Remove
+                                    </a>
+
+                                    <a asp-action="Create" asp-controller="Order" asp-route-id="@item.ProductId"
+                                           class="btn btn-primary btn-sm">
+                                        🛒 Order
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

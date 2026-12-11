@@ -1,0 +1,96 @@
+﻿@model AirplaneTicketsApp.Models.Product.ProductDetailsVM
+
+@{
+    ViewData["Title"] = "Flight Details";
+}
+
+<div class="container py-5" style="max-width: 1000px;">
+    <div class="row g-4">
+
+        <!-- Left: Product Image -->
+        <div class="col-md-5">
+            <div class="card shadow-sm border-0">
+                <img src="@Model.Picture" class="card-img-top rounded-3" style="object-fit:cover;" alt="@Model.ProductName">
+            </div>
+        </div>
+
+        <!-- Right: Product Info -->
+        <div class="col-md-7 d-flex flex-column">
+
+            <!-- Title + Brand/Category -->
+            <h2 class="fw-bold">@Model.ProductName</h2>
+            <h6 class="text-muted mb-3">@Model.BrandName | @Model.CategoryName</h6>
+
+            <!-- Price -->
+            <div class="my-3">
+                @if (Model.Discount > 0)
+                {
+                    <span class="text-muted text-decoration-line-through fs-5 me-2">
+                        @Model.Price.ToString("F2") €
+                    </span>
+                    <span class="text-success fs-4 fw-bold">
+                        @(Math.Round(Model.Price * (1 - Model.Discount / 100.0m), 2).ToString("F2")) €
+                    </span>
+                    <span class="badge bg-danger ms-2">-@Model.Discount%</span>
+                }
+                else
+                {
+                    <span class="fs-4 fw-bold">@Model.Price.ToString("F2") €</span>
+                }
+            </div>
+
+            <!-- Flight Info Card -->
+            <div class="card mb-3 shadow-sm border-0 rounded-3">
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item"><strong>From:</strong> @Model.FromAirport</li>
+                    <li class="list-group-item"><strong>To:</strong> @Model.ToAirport</li>
+                    <li class="list-group-item"><strong>Departure:</strong> @Model.DepartureTime.ToString("dd MMM yyyy HH:mm")</li>
+                    <li class="list-group-item"><strong>Return:</strong> @(Model.ReturnTime.HasValue ? Model.ReturnTime.Value.ToString("dd MMM yyyy HH:mm") : "-")</li>
+                    <li class="list-group-item"><strong>Seats left:</strong> @Model.Quantity</li>
+                </ul>
+            </div>
+
+            <!-- Description -->
+            <p class="mt-auto mb-3">@Model.Description</p>
+
+            <!-- Action Buttons -->
+            <div class="d-flex gap-2 flex-wrap">
+
+                @if (User.Identity != null && User.Identity.IsAuthenticated)
+                {
+                    @* Favorites *@
+                    if (Model.IsFavorite)
+                    {
+                        <a asp-controller="Favorite" asp-action="Delete" class="btn btn-danger">
+                            Remove from Favorites
+                        </a>
+                    }
+                    else
+                    {
+                        <a asp-controller="Favorite" asp-action="Create" asp-route-id="@Model.Id" class="btn btn-warning">
+                            Add to Favorites
+                        </a>
+                    }
+
+                    @* Order Button *@
+                    <a asp-controller="Order" asp-action="Create" asp-route-id="@Model.Id" class="btn btn-success flex-grow-1">
+                        ✈️ Book Now
+                    </a>
+                }
+
+                @* Admin Buttons *@
+                @if (User.Identity != null && User.IsInRole("Administrator"))
+                {
+                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-secondary">
+                        Edit
+                    </a>
+                }
+
+                <a asp-action="Index" class="btn btn-outline-primary">
+                    Back to List
+                </a>
+
+            </div>
+        </div>
+    </div>
+</div>
